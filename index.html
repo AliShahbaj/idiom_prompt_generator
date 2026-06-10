@@ -1,0 +1,415 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#0f1117;border-radius:16px;border:0.5px solid #2a2d3a;padding:2rem;font-family:var(--font-sans)}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.logo{width:36px;height:36px;border-radius:10px;background:#7F77DD;display:flex;align-items:center;justify-content:center;color:#fff}
+.t-title{font-size:16px;font-weight:500;color:#e8e8f0}
+.t-sub{font-size:12px;color:#6b6e82;margin-top:2px}
+.sec-label{font-size:11px;font-weight:500;color:#6b6e82;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sec-label i{font-size:13px;color:#534AB7}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;font-weight:500;color:#6b6e82;letter-spacing:0.05em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.field label i{font-size:13px;color:#534AB7}
+.field input,.field select,.field textarea{background:#181b26;border:0.5px solid #2a2d3a;border-radius:8px;color:#e8e8f0;font-size:13px;font-family:var(--font-sans);padding:0 12px;height:38px;width:100%;-webkit-appearance:none;transition:border-color .15s}
+.field textarea{height:60px;padding:10px 12px;resize:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#534AB7}
+.field input::placeholder,.field textarea::placeholder{color:#444660}
+.field select option{background:#181b26;color:#e8e8f0}
+.divider{height:0.5px;background:#1e2030;margin:1.5rem 0}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.5rem}
+.tcard{background:#181b26;border:0.5px solid #2a2d3a;border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .15s}
+.tcard:hover{border-color:#534AB7}
+.tcard.active{border-color:#7F77DD;background:#1c1a30}
+.tcard-icon{font-size:18px;color:#534AB7;margin-bottom:5px}
+.tcard.active .tcard-icon{color:#AFA9EC}
+.tcard-name{font-size:12px;font-weight:500;color:#9899b0}
+.tcard.active .tcard-name{color:#CECBF6}
+.tcard-desc{font-size:11px;color:#555770;margin-top:2px;line-height:1.4}
+.out-block{background:#181b26;border:0.5px solid #2a2d3a;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.out-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:0.5px solid #2a2d3a}
+.out-head-l{font-size:11px;color:#6b6e82;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.dot-g{width:6px;height:6px;border-radius:50%;background:#1D9E75;display:inline-block}
+.dot-p{width:6px;height:6px;border-radius:50%;background:#7F77DD;display:inline-block}
+.out-body{padding:14px;font-size:13px;color:#c4c6d8;line-height:1.7;white-space:pre-wrap;word-break:break-word;min-height:56px}
+.out-body.empty{color:#444660;font-style:italic}
+.htag-wrap{padding:12px 14px;display:flex;flex-wrap:wrap;gap:7px;min-height:48px}
+.htag{padding:5px 12px;border-radius:999px;background:#1c1a30;border:0.5px solid #534AB7;color:#AFA9EC;font-size:12px;cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none}
+.htag:hover{background:#26215C;color:#CECBF6}
+.htag.sel{background:#26215C;border-color:#7F77DD;color:#e8e8f0}
+.htag.empty-state{color:#444660;font-style:italic;background:transparent;border:none;cursor:default}
+.copy-out-block{background:#1c1a30;border:0.5px solid #534AB7;border-radius:12px;margin-bottom:14px;overflow:hidden}
+.copy-out-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:0.5px solid #2a2d3a}
+.copy-out-label{font-size:11px;color:#AFA9EC;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.copy-out-body{padding:14px;font-size:13px;color:#c4c6d8;line-height:1.7;white-space:pre-wrap;word-break:break-word;min-height:56px}
+.copy-out-body.empty{color:#444660;font-style:italic}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{height:38px;padding:0 18px;border-radius:8px;border:0.5px solid #2a2d3a;background:transparent;color:#9899b0;font-size:13px;font-family:var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+.btn:hover{background:#1e2030;border-color:#3a3d50;color:#e8e8f0}
+.btn i{font-size:15px}
+.btn-primary{background:#26215C;border-color:#534AB7;color:#CECBF6}
+.btn-primary:hover{background:#2e2870;border-color:#7F77DD}
+.btn-teal{background:#04342C;border-color:#0F6E56;color:#9FE1CB}
+.btn-teal:hover{background:#085041;border-color:#1D9E75}
+.badge-sm{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;background:#26215C;color:#AFA9EC;border:0.5px solid #534AB7;margin-left:6px}
+.hint{font-size:11px;color:#555770;margin-top:5px}
+.week-pills{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.wpill{padding:5px 14px;border-radius:999px;border:0.5px solid #2a2d3a;background:transparent;color:#6b6e82;font-size:12px;cursor:pointer;transition:all .15s;font-family:var(--font-sans)}
+.wpill:hover{border-color:#534AB7;color:#AFA9EC}
+.wpill.active{background:#26215C;border-color:#534AB7;color:#CECBF6}
+</style>
+
+<div class="app">
+<h2 class="sr-only">Idiom prompt, caption and hashtag generator</h2>
+
+<div class="topbar">
+  <div class="logo"><i class="ti ti-writing" aria-hidden="true" style="font-size:18px;color:#fff"></i></div>
+  <div>
+    <div class="t-title">Idiom note — prompt, caption &amp; hashtag builder</div>
+    <div class="t-sub">Generate image prompts · SEO captions · hashtag sets for every post</div>
+  </div>
+</div>
+
+<div class="week-pills" id="week-pills">
+  <div class="wpill active" data-w="">All weeks</div>
+  <div class="wpill" data-w="Week 1 · Daily idioms">Week 1 · Daily</div>
+  <div class="wpill" data-w="Week 2 · Thematic (food, weather)">Week 2 · Thematic</div>
+  <div class="wpill" data-w="Week 3 · Phrasal idioms">Week 3 · Phrasal</div>
+  <div class="wpill" data-w="Week 4 · Review &amp; exercises">Week 4 · Review</div>
+</div>
+
+<div class="sec-label"><i class="ti ti-forms" aria-hidden="true"></i>Core fields</div>
+<div class="g2">
+  <div class="field">
+    <label><i class="ti ti-quote" aria-hidden="true"></i>Idiom / expression</label>
+    <input id="idiom" type="text" placeholder='e.g. "Spill the beans"' />
+  </div>
+  <div class="field">
+    <label><i class="ti ti-book" aria-hidden="true"></i>Meaning</label>
+    <input id="meaning" type="text" placeholder='e.g. "Reveal a secret"' />
+  </div>
+</div>
+<div class="g3">
+  <div class="field">
+    <label><i class="ti ti-chart-bar" aria-hidden="true"></i>Difficulty level</label>
+    <select id="level">
+      <option value="">— select —</option>
+      <option>A1 – Beginner</option>
+      <option>A2 – Elementary</option>
+      <option>B1 – Intermediate</option>
+      <option>B2 – Upper-Intermediate</option>
+      <option>C1 – Advanced</option>
+      <option>C2 – Proficient</option>
+    </select>
+  </div>
+  <div class="field">
+    <label><i class="ti ti-pencil" aria-hidden="true"></i>Handwriting style</label>
+    <select id="hw">
+      <option value="">— select —</option>
+      <option>Casual cursive</option>
+      <option>Neat print / block letters</option>
+      <option>Bubbly rounded</option>
+      <option>Elegant calligraphic</option>
+      <option>Quick slanted</option>
+      <option>Childlike crayon</option>
+      <option>Teacher's chalk on blackboard</option>
+    </select>
+  </div>
+  <div class="field">
+    <label><i class="ti ti-palette" aria-hidden="true"></i>Colour scheme</label>
+    <select id="colour">
+      <option value="">— select —</option>
+      <option>Pastel pink &amp; mint</option>
+      <option>Warm earth tones</option>
+      <option>Bright primary colours</option>
+      <option>Cool blue &amp; lavender</option>
+      <option>Monochrome black ink</option>
+      <option>Retro teal &amp; orange</option>
+      <option>Soft yellow highlighter accents</option>
+      <option>Forest green &amp; cream</option>
+    </select>
+  </div>
+  <div class="field">
+    <label><i class="ti ti-file-text" aria-hidden="true"></i>Paper texture</label>
+    <select id="paper">
+      <option value="">— select —</option>
+      <option>Ruled notebook paper</option>
+      <option>Cream unlined paper</option>
+      <option>Dot-grid paper</option>
+      <option>White index card</option>
+      <option>Pastel yellow sticky note</option>
+      <option>Kraft brown paper</option>
+      <option>Graph paper</option>
+      <option>Chalkboard texture</option>
+    </select>
+  </div>
+  <div class="field">
+    <label><i class="ti ti-flag" aria-hidden="true"></i>Regional note</label>
+    <select id="region">
+      <option value="">— none —</option>
+      <option>British English note</option>
+      <option>American English note</option>
+      <option>US vs UK usage comparison</option>
+      <option>Informal / spoken only</option>
+      <option>Formal contexts only</option>
+    </select>
+  </div>
+  <div class="field">
+    <label><i class="ti ti-message-circle" aria-hidden="true"></i>Extra annotations</label>
+    <input id="annotations" type="text" placeholder="origin hint, dialogue…" />
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec-label"><i class="ti ti-layout-grid" aria-hidden="true"></i>Prompt template style</div>
+<div class="tpl-grid" id="tpl-grid">
+  <div class="tcard active" data-i="0">
+    <div class="tcard-icon"><i class="ti ti-writing" aria-hidden="true"></i></div>
+    <div class="tcard-name">Casual handwritten</div>
+    <div class="tcard-desc">Informal script + illustration</div>
+  </div>
+  <div class="tcard" data-i="1">
+    <div class="tcard-icon"><i class="ti ti-list" aria-hidden="true"></i></div>
+    <div class="tcard-name">Bullet-point study</div>
+    <div class="tcard-desc">Neat bullets + origin hint</div>
+  </div>
+  <div class="tcard" data-i="2">
+    <div class="tcard-icon"><i class="ti ti-star" aria-hidden="true"></i></div>
+    <div class="tcard-name">Bright annotated</div>
+    <div class="tcard-desc">Literal vs actual meaning</div>
+  </div>
+  <div class="tcard" data-i="3">
+    <div class="tcard-icon"><i class="ti ti-flower" aria-hidden="true"></i></div>
+    <div class="tcard-name">Flowery study card</div>
+    <div class="tcard-desc">Decorative + synonyms</div>
+  </div>
+  <div class="tcard" data-i="4">
+    <div class="tcard-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+    <div class="tcard-name">Teaching note</div>
+    <div class="tcard-desc">Doodle cue + usage warning</div>
+  </div>
+  <div class="tcard" data-i="5">
+    <div class="tcard-icon"><i class="ti ti-spotlight" aria-hidden="true"></i></div>
+    <div class="tcard-name">Phrase spotlight</div>
+    <div class="tcard-desc">Example sentence + cultural note</div>
+  </div>
+</div>
+
+<div class="sec-label" style="margin-bottom:10px"><i class="ti ti-photo" aria-hidden="true"></i>Caption tone</div>
+<div class="tpl-grid" id="tone-grid" style="margin-bottom:1.5rem">
+  <div class="tcard active" data-t="0">
+    <div class="tcard-icon"><i class="ti ti-mood-smile" aria-hidden="true"></i></div>
+    <div class="tcard-name">Fun &amp; friendly</div>
+    <div class="tcard-desc">Emoji-lite, engaging hook</div>
+  </div>
+  <div class="tcard" data-t="1">
+    <div class="tcard-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+    <div class="tcard-name">Educational</div>
+    <div class="tcard-desc">Informative, learn-focused</div>
+  </div>
+  <div class="tcard" data-t="2">
+    <div class="tcard-icon"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+    <div class="tcard-name">Viral / reels</div>
+    <div class="tcard-desc">Short punchy hook, CTA</div>
+  </div>
+  <div class="tcard" data-t="3">
+    <div class="tcard-icon"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+    <div class="tcard-name">Professional</div>
+    <div class="tcard-desc">Clean, authoritative voice</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec-label"><i class="ti ti-wand" aria-hidden="true"></i>Image prompt output</div>
+<div class="out-block">
+  <div class="out-head">
+    <div class="out-head-l"><span class="dot-p"></span>Image-gen prompt</div>
+    <span id="pchar" style="font-size:11px;color:#444660">0 chars</span>
+  </div>
+  <div class="out-body empty" id="prompt-out">Click Generate to build your prompt…</div>
+</div>
+
+<div class="sec-label" style="margin-top:1.5rem"><i class="ti ti-speakerphone" aria-hidden="true"></i>SEO caption</div>
+<div class="out-block">
+  <div class="out-head">
+    <div class="out-head-l"><span class="dot-g"></span>Caption</div>
+    <span id="cchar" style="font-size:11px;color:#444660">0 chars</span>
+  </div>
+  <div class="out-body empty" id="caption-out">Caption appears here…</div>
+</div>
+
+<div class="sec-label" style="margin-top:1.5rem"><i class="ti ti-hash" aria-hidden="true"></i>Hashtags <span class="badge-sm">click to select</span></div>
+<div class="out-block">
+  <div class="out-head">
+    <div class="out-head-l"><span class="dot-p"></span>7 suggested hashtags</div>
+    <span id="hsel-count" style="font-size:11px;color:#444660">0 / 7 selected</span>
+  </div>
+  <div class="htag-wrap" id="htag-wrap">
+    <span class="htag empty-state">Hashtags appear after generating…</span>
+  </div>
+</div>
+<p class="hint" style="margin-bottom:1.5rem">Tap any hashtag to include it in the final copy block below.</p>
+
+<div class="divider"></div>
+
+<div class="sec-label"><i class="ti ti-clipboard-copy" aria-hidden="true"></i>Final copy — caption + selected hashtags</div>
+<div class="copy-out-block">
+  <div class="copy-out-head">
+    <div class="copy-out-label"><i class="ti ti-check" aria-hidden="true"></i>Ready to post</div>
+    <span id="fchar" style="font-size:11px;color:#6b6e82">0 chars</span>
+  </div>
+  <div class="copy-out-body empty" id="final-out">Select hashtags above and the combined copy will appear here…</div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" onclick="generate()"><i class="ti ti-wand" aria-hidden="true"></i>Generate all</button>
+  <button class="btn btn-teal" onclick="copyFinal()"><i class="ti ti-copy" aria-hidden="true"></i>Copy caption + hashtags</button>
+  <button class="btn" onclick="sendOut()"><i class="ti ti-arrow-right" aria-hidden="true"></i>Send to Claude ↗</button>
+  <button class="btn" onclick="resetAll()"><i class="ti ti-refresh" aria-hidden="true"></i>Reset</button>
+</div>
+</div>
+
+<script>
+const TMPLS=[
+  v=>`Handwritten idiom note for '${v.idiom}' (${v.level}), ${v.week?v.week+', ':''}casual ${v.hw} script with ${v.colour} ink on ${v.paper}. The note defines the phrase ("${v.meaning}") and shows it in a natural example sentence, with a small sketch illustration in the corner.${v.region?' '+v.region+'.':''}${v.ann?' Annotated with: '+v.ann+'.':''}`,
+  v=>`Slang study card: '${v.idiom}' – meaning "${v.meaning}" – level ${v.level}.${v.week?' '+v.week+'.':''} Neat bullet-point list in ${v.hw} on ${v.paper} with ${v.colour} accents. Bullets: phrase, meaning, origin hint, example sentence.${v.region?' '+v.region+'.':''}${v.ann?' '+v.ann:''}`,
+  v=>`Bright annotated note on '${v.idiom}' (${v.level}).${v.week?' '+v.week+'.':''} Written in ${v.hw} with bold ${v.colour} accents on ${v.paper}. Two columns: literal meaning left, actual meaning ("${v.meaning}") right with an arrow. Dialogue snippet included.${v.region?' '+v.region+'.':''}${v.ann?' '+v.ann:''}`,
+  v=>`Decorative study card for '${v.idiom}' (${v.level}).${v.week?' '+v.week+'.':''} Flowery ${v.hw} in ${v.colour} on ${v.paper}. Meaning: "${v.meaning}". Corner notes list two related idioms or synonyms.${v.region?' '+v.region+'.':''}${v.ann?' '+v.ann:''}`,
+  v=>`Teacher's note card: '${v.idiom}' – meaning "${v.meaning}" – level ${v.level}.${v.week?' '+v.week+'.':''} Informal ${v.hw} on ${v.paper} in ${v.colour}. Small visual doodle cue above the phrase and a usage-warning label (e.g. "spoken English only").${v.region?' '+v.region+'.':''}${v.ann?' '+v.ann:''}`,
+  v=>`Phrase spotlight card: '${v.idiom}' (${v.level}).${v.week?' '+v.week+'.':''} Clean ${v.hw} on ${v.paper} with ${v.colour} accents. Meaning "${v.meaning}" in a highlighted box. Example sentence below. Right margin: cultural context annotation.${v.region?' '+v.region+'.':''}${v.ann?' '+v.ann:''}`,
+];
+
+const CAPTIONS=[
+  v=>`Did you know "${v.idiom}" means ${v.meaning || 'something surprising'}? This is one of those phrases that will instantly upgrade your everyday English! Save this note and try using it in a sentence today. Drop your example in the comments — let's learn together!`,
+  v=>`"${v.idiom}" — meaning: ${v.meaning || '…'}. Understanding idioms like this one is the key to sounding natural in English. ${v.level?'Perfect for '+v.level+' learners. ':' '}Study this note, memorise the example, and you are one step closer to fluency.`,
+  v=>`"${v.idiom}" — can you use it in a sentence? This idiom means ${v.meaning || '…'} — and once you learn it, you will hear it everywhere! Share this with a friend who is learning English. Follow for a new idiom every day!`,
+  v=>`Today's expression: "${v.idiom}" — meaning ${v.meaning || '…'}. ${v.level?'Suitable for '+v.level+' level. ':' '}Mastering idiomatic English is essential for professional and academic communication. Bookmark this note for your reference.`,
+];
+
+const HTAG_POOLS=[
+  (v)=>buildTags(v,['LearnEnglish','EnglishIdioms','EnglishVocabulary','IdiomsAndPhrases','EnglishLearner','ESL','StudyEnglish']),
+  (v)=>buildTags(v,['EnglishIdioms','ESLTeacher','EnglishGrammar','VocabularyBuilding','LearnEnglish','TeachEnglish','EnglishClass']),
+  (v)=>buildTags(v,['IdiomsAndExpressions','ViralEnglish','EnglishTips','LearnWithMe','StudyGram','EnglishIdioms','ReelsEnglish']),
+  (v)=>buildTags(v,['BusinessEnglish','ProfessionalEnglish','EnglishForWork','LearnEnglish','EnglishIdioms','FluentEnglish','LanguageLearning']),
+];
+
+function buildTags(v, base){
+  const idiomTag=v.idiom?'#'+v.idiom.replace(/[^a-zA-Z]/g,''):'';
+  const tags=['#'+base[0],'#'+base[1],'#'+base[2],'#'+base[3],'#'+base[4],'#'+base[5],'#'+base[6]];
+  if(idiomTag && idiomTag.length>2) tags[6]=idiomTag;
+  return tags;
+}
+
+let tplIdx=0, toneIdx=0, weekCtx='', selectedTags=new Set();
+
+document.querySelectorAll('#week-pills .wpill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('#week-pills .wpill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');weekCtx=p.dataset.w;
+  });
+});
+document.querySelectorAll('#tpl-grid .tcard').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#tpl-grid .tcard').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');tplIdx=parseInt(c.dataset.i);
+  });
+});
+document.querySelectorAll('#tone-grid .tcard').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#tone-grid .tcard').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');toneIdx=parseInt(c.dataset.t);
+  });
+});
+
+function vals(){
+  return{
+    idiom:document.getElementById('idiom').value.trim()||'[idiom]',
+    meaning:document.getElementById('meaning').value.trim()||'',
+    level:document.getElementById('level').value||'',
+    hw:document.getElementById('hw').value||'casual cursive',
+    colour:document.getElementById('colour').value||'pastel',
+    paper:document.getElementById('paper').value||'ruled notebook paper',
+    region:document.getElementById('region').value,
+    ann:document.getElementById('annotations').value.trim(),
+    week:weekCtx,
+  };
+}
+
+function updateFinal(){
+  const cap=document.getElementById('caption-out').textContent;
+  const capEmpty=document.getElementById('caption-out').classList.contains('empty');
+  const selArr=Array.from(selectedTags);
+  const box=document.getElementById('final-out');
+  const fchar=document.getElementById('fchar');
+  if(capEmpty||!selArr.length){
+    box.textContent='Select hashtags above and the combined copy will appear here…';
+    box.classList.add('empty');fchar.textContent='0 chars';return;
+  }
+  const txt=cap+'\n\n'+selArr.join(' ');
+  box.textContent=txt;box.classList.remove('empty');
+  fchar.textContent=txt.length+' chars';
+}
+
+function generate(){
+  const v=vals();
+  const p=TMPLS[tplIdx](v).trim();
+  const pBox=document.getElementById('prompt-out');
+  pBox.textContent=p;pBox.classList.remove('empty');
+  document.getElementById('pchar').textContent=p.length+' chars';
+
+  const cap=CAPTIONS[toneIdx](v).trim();
+  const cBox=document.getElementById('caption-out');
+  cBox.textContent=cap;cBox.classList.remove('empty');
+  document.getElementById('cchar').textContent=cap.length+' chars';
+
+  const tags=HTAG_POOLS[toneIdx](v);
+  const wrap=document.getElementById('htag-wrap');
+  wrap.innerHTML='';selectedTags.clear();
+  tags.forEach(tag=>{
+    const el=document.createElement('span');
+    el.className='htag';el.textContent=tag;
+    el.addEventListener('click',()=>{
+      if(el.classList.contains('sel')){el.classList.remove('sel');selectedTags.delete(tag);}
+      else{el.classList.add('sel');selectedTags.add(tag);}
+      document.getElementById('hsel-count').textContent=selectedTags.size+' / 7 selected';
+      updateFinal();
+    });
+    wrap.appendChild(el);
+  });
+  document.getElementById('hsel-count').textContent='0 / 7 selected';
+  updateFinal();
+}
+
+function copyFinal(){
+  const t=document.getElementById('final-out').textContent;
+  if(document.getElementById('final-out').classList.contains('empty'))return;
+  navigator.clipboard.writeText(t).catch(()=>{});
+}
+
+function sendOut(){
+  const p=document.getElementById('prompt-out').textContent;
+  const pEmpty=document.getElementById('prompt-out').classList.contains('empty');
+  if(pEmpty){generate();setTimeout(()=>{const pp=document.getElementById('prompt-out').textContent;if(pp)sendPrompt('Here is my image-gen prompt for an idiom note card: '+pp);},80);return;}
+  sendPrompt('Here is my image-gen prompt for an idiom note card: '+p);
+}
+
+function resetAll(){
+  ['idiom','meaning','annotations'].forEach(id=>document.getElementById(id).value='');
+  ['level','hw','colour','paper','region'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  document.querySelectorAll('#week-pills .wpill').forEach((p,i)=>p.classList.toggle('active',i===0));
+  weekCtx='';tplIdx=0;toneIdx=0;
+  document.querySelectorAll('#tpl-grid .tcard').forEach((c,i)=>c.classList.toggle('active',i===0));
+  document.querySelectorAll('#tone-grid .tcard').forEach((c,i)=>c.classList.toggle('active',i===0));
+  ['prompt-out','caption-out','final-out'].forEach(id=>{const b=document.getElementById(id);b.textContent=id==='final-out'?'Select hashtags above and the combined copy will appear here…':id==='caption-out'?'Caption appears here…':'Click Generate to build your prompt…';b.classList.add('empty');});
+  document.getElementById('pchar').textContent='0 chars';
+  document.getElementById('cchar').textContent='0 chars';
+  document.getElementById('fchar').textContent='0 chars';
+  document.getElementById('htag-wrap').innerHTML='<span class="htag empty-state">Hashtags appear after generating…</span>';
+  document.getElementById('hsel-count').textContent='0 / 7 selected';
+  selectedTags.clear();
+}
+</script>
